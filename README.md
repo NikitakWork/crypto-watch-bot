@@ -2,7 +2,7 @@
 
 Telegram bot that watches crypto prices and Bitcoin addresses and sends you a message when something happens. **Demo project**: small, read-only, built on free public APIs.
 
-![Demo](docs/demo.gif)
+![Demo: /price, /alert firing, /watch and /list in Telegram](docs/demo.gif)
 
 ## What it does
 
@@ -55,7 +55,7 @@ Telegram, run by hand on 2026-12-17 with a real bot (`python -m bot`, long polli
 - `/watch` with a well-formed address that has a broken checksum was rejected ("not added", HTTP 400 from mempool.space); an unknown coin in `/alert` created no alert; the baseline of 50 transactions was stored at `/watch` time.
 - The new-transaction message was produced from live data by removing one real transaction from the stored baseline and polling again (one "Incoming +0.00019857 BTC" message, then nothing on the next poll). A real transaction arriving while the bot runs was **not** observed.
 
-**Not checked:** a notification for a real, newly broadcast transaction; the exact Telegram text of the "unknown coin" replies (the screenshot of that step was stale, the log and database confirm the behaviour); `ALLOWED_USER_IDS`; long-running behaviour. Commands sent in quick succession are handled concurrently, so a fast `/unwatch` can run before a slow `/watch` has finished.
+**Not checked:** a notification for a real, newly broadcast transaction; the exact Telegram text of the "unknown coin" replies (the log and the database confirm the behaviour); `ALLOWED_USER_IDS`; long-running behaviour. Commands sent in quick succession are handled concurrently, so a fast `/unwatch` can run before a slow `/watch` has finished.
 
 ## Security
 
