@@ -2,6 +2,8 @@
 
 Telegram bot that watches crypto prices and Bitcoin addresses and sends you a message when something happens. **Demo project**: small, read-only, built on free public APIs.
 
+![Demo](docs/demo.gif)
+
 ## What it does
 
 | Command | Result |
